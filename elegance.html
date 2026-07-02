@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="uz" class="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>ELEGANCE — Kiyim-kechak do'koni</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config={darkMode:'class',theme:{extend:{colors:{brand:{50:'#ECFDF5',100:'#D1FAE5',200:'#A7F3D0',300:'#6EE7B7',400:'#34D399',500:'#10B981',600:'#059669',700:'#047857',800:'#065F46',900:'#064E3B'}}}}}
+  </script>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    html{scroll-behavior:smooth}
+    body{font-family:'Inter',system-ui,sans-serif;overflow-x:hidden;background:#F8FAFC;color:#1E293B;transition:background .4s,color .4s}
+    html.dark body{background:#0B1120;color:#E2E8F0}
+    .font-display{font-family:'Playfair Display',Georgia,serif}
+    ::-webkit-scrollbar{width:4px;height:4px}
+    ::-webkit-scrollbar-track{background:transparent}
+    ::-webkit-scrollbar-thumb{background:#CBD5E1;border-radius:4px}
+    html.dark ::-webkit-scrollbar-thumb{background:#334155}
+
+    .fade-up{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+    .fade-up.visible{opacity:1;transform:translateY(0)}
+    .fd1{transition-delay:.1s}.fd2{transition-delay:.2s}.fd3{transition-delay:.3s}
+
+    .prod-img-wrap{overflow:hidden}
+    .prod-img-wrap img{transition:transform .7s cubic-bezier(.25,.46,.45,.94)}
+    @media(hover:hover){.prod-card:hover .prod-img-wrap img{transform:scale(1.06)}}
+
+    .modal-bg{background:rgba(15,23,42,.6);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+    html.dark .modal-bg{background:rgba(0,0,0,.7)}
+
+    .toast-in{animation:tIn .3s ease forwards}
+    .toast-out{animation:tOut .25s ease forwards}
+    @keyframes tIn{from{transform:translateY(14px) scale(.96);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
+    @keyframes tOut{from{transform:translateY(0) scale(1);opacity:1}to{transform:translateY(14px) scale(.96);opacity:0}}
+
+    .size-btn{transition:all .15s;min-width:44px;min-height:40px}
+    .size-btn.active{background:#0F172A;color:#fff;border-color:#0F172A}
+    html.dark .size-btn.active{background:#E2E8F0;color:#0F172A;border-color:#E2E8F0}
+    .size-btn:active:not(.active){transform:scale(.95)}
+
+    .cat-tab{position:relative;transition:color .2s;white-space:nowrap;padding-bottom:12px}
+    .cat-tab.active{color:#0F172A;font-weight:500}
+    .cat-tab.active::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:#0F172A;border-radius:1px}
+    html.dark .cat-tab.active{color:#E2E8F0}
+    html.dark .cat-tab.active::after{background:#E2E8F0}
+
+    /* Select Element Enhancements */
+    select {
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748B'%3e%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3e%3C/path%3e%3C/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      background-size: 1.25em;
+      padding-right: 2.5rem !important;
+    }
+    html.dark select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2394A3B8'%3e%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3e%3C/path%3e%3C/svg%3e");
+    }
+
+    /* Number Input Enhancements */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+      appearance: textfield;
+    }
+
+    /* Focus States */
+    input:focus,select:focus,textarea:focus{outline:none;border-color:#10B981 !important;box-shadow:0 0 0 4px rgba(16,185,129,.15) !important;}
+    html.dark input,html.dark select,html.dark textarea{background:#1E293B;border-color:#334155;color:#E2E8F0}
+    html.dark input:focus, html.dark select:focus, html.dark textarea:focus {box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.25) !important;}
+    html.dark input::placeholder,html.dark textarea::placeholder{color:#64748B}
+
+    /* Valid / Filled State Styles (Triggered smoothly upon entry or selection) */
+    input:not(:placeholder-shown):not([type="checkbox"]), select:valid, textarea:not(:placeholder-shown) {
+      font-weight: 500;
+      color: #0F172A;
+      background-color: #F1F5F9;
+      border-color: #10B981;
+      transition: all 0.3s ease;
+    }
+    html.dark input:not(:placeholder-shown):not([type="checkbox"]), html.dark select:valid, html.dark textarea:not(:placeholder-shown) {
+      color: #F8FAFC;
+      background-color: #0F172A;
+      border-color: #10B981;
+    }
+
+    /* Checkbox Styling */
+    input[type="checkbox"] {
+      accent-color: #10B981;
+      cursor: pointer;
+    }
+
+    /* Custom Select Wrap specific styles */
+    .custom-scrollbar::-webkit-scrollbar { width: 5px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 4px; }
+    html.dark .custom-scrollbar::-webkit-scrollbar-thumb { background: #475569; }
+
+    @keyframes bPop{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
+    .badge-pop{animation:bPop .3s ease}
+    .no-scrollbar::-webkit-scrollbar{display:none}
+    .no-scrollbar{-ms-overflow-style:none;scrollbar-width:none}
+    .prod-card{touch-action:manipulation;transition:all .25s}
+    .prod-card:active{transform:scale(.97)}
+    .dt{transition:background .4s,border-color .4s,color .4s,box-shadow .4s}
+    .star-btn{cursor:pointer;transition:transform .15s,color .15s}
+    .star-btn:hover{transform:scale(1.2)}
+    .star-btn:active{transform:scale(.9)}
+    @keyframes qvIn{from{opacity:0;transform:translateY(20px) scale(0.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+    .qv-anim{animation:qvIn .4s cubic-bezier(.16,1,.3,1)}
+    @keyframes sideIn{from{transform:translateX(100%)}to{transform:translateX(0)}}
+    .side-anim{animation:sideIn .3s cubic-bezier(.32,.72,0,1)}
+
+    #mainNav{background:transparent!important;border:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+    html.dark #mainNav{background:transparent!important;box-shadow:none!important}
+    .nav-link{color:#fff;transition:color .3s;font-weight:400}
+    .nav-link:hover{color:#fff}
+    .nav-icon{color:#fff;transition:color .3s}
+    .nav-icon:hover{color:#fff}
+    .nav-logo{color:#fff;transition:color .3s}
+    .nav-auth{color:#fff;border-color:rgba(255,255,255,.35);transition:all .3s}
+    .nav-auth:hover{color:#fff;border-color:rgba(255,255,255,.6);background:rgba(255,255,255,.1)}
+    #mainNav.scrolled .nav-link{color:#475569}
+    html.dark #mainNav.scrolled .nav-link{color:#94A3B8}
+    #mainNav.scrolled .nav-link:hover{color:#0F172A}
+    html.dark #mainNav.scrolled .nav-link:hover{color:#fff}
+    #mainNav.scrolled .nav-icon{color:#334155}
+    html.dark #mainNav.scrolled .nav-icon{color:#94A3B8}
+    #mainNav.scrolled .nav-icon:hover{color:#0F172A}
+    html.dark #mainNav.scrolled .nav-icon:hover{color:#fff}
+    #mainNav.scrolled .nav-logo{color:#0F172A}
+    html.dark #mainNav.scrolled .nav-logo{color:#fff}
+    #mainNav.scrolled .nav-auth{color:#475569;border-color:#E2E8F0}
+    html.dark #mainNav.scrolled .nav-auth{color:#94A3B8;border-color:#334155}
+    #mainNav.scrolled .nav-auth:hover{color:#0F172A;border-color:#CBD5E1}
+    html.dark #mainNav.scrolled .nav-auth:hover{color:#fff;border-color:#64748B}
+
+    .theme-btn{width:38px;height:38px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;transition:background .3s;flex-shrink:0}
+    .theme-btn:hover{background:rgba(255,255,255,.15)}
+    #mainNav.scrolled .theme-btn:hover{background:rgba(0,0,0,.06)}
+    html.dark #mainNav.scrolled .theme-btn:hover{background:rgba(255,255,255,.08)}
+    .theme-btn svg{width:22px;height:22px;transition:transform .5s cubic-bezier(.4,.0,.2,1),opacity .3s}
+    .theme-btn .sun-icon{position:absolute;transform:rotate(0deg) scale(1);opacity:1}
+    .theme-btn .moon-icon{position:absolute;transform:rotate(-90deg) scale(0);opacity:0}
+    html.dark .theme-btn .sun-icon{transform:rotate(90deg) scale(0);opacity:0}
+    html.dark .theme-btn .moon-icon{transform:rotate(0deg) scale(1);opacity:1}
+    #mobMenu{background:rgba(0,0,0,.4);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+    @keyframes scrollP{0%,100%{transform:translate(-50%,0);opacity:.5}50%{transform:translate(-50%,6px);opacity:1}}
+  </style>
+</head>
+<body>
+
+<div id="toastBox" class="fixed bottom-20 sm:bottom-6 left-4 right-4 sm:left-auto sm:right-6 sm:w-96 z-[100] flex flex-col gap-2 items-end pointer-events-none"></div>
+
+<!-- NAV -->
+<nav id="mainNav" class="fixed top-0 left-0 right-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-5 lg:px-8 h-14 sm:h-16 flex items-center justify-between">
+    <a href="#" class="nav-logo font-display text-xl sm:text-2xl font-semibold tracking-tight">ELEGANCE</a>
+    <div class="hidden md:flex items-center gap-8">
+      <a href="#katalog" class="nav-link text-sm">Katalog</a>
+      <a href="#maxsus" class="nav-link text-sm">Maxsus zakaz</a>
+      <a href="#boglanish" class="nav-link text-sm">Bog'lanish</a>
+    </div>
+    <div class="flex items-center gap-2">
+      <div class="theme-btn" onclick="toggleTheme()" title="Tungi/kunduzgi rejim">
+        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5" fill="currentColor" stroke="none"/><line x1="12" y1="1.5" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22.5"/><line x1="1.5" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22.5" y2="12"/><line x1="4.7" y1="4.7" x2="6.5" y2="6.5"/><line x1="17.5" y1="17.5" x2="19.3" y2="19.3"/><line x1="4.7" y1="19.3" x2="6.5" y2="17.5"/><line x1="17.5" y1="6.5" x2="19.3" y2="4.7"/></svg>
+        <svg class="moon-icon" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+      </div>
+      <button onclick="openCart()" class="nav-icon relative w-10 h-10 rounded-full flex items-center justify-center">
+        <span class="iconify text-[22px]" data-icon="mdi:shopping-outline"></span>
+        <span id="cartBadge" class="hidden absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] bg-brand-500 text-white text-[9px] font-bold rounded-full items-center justify-center px-1">0</span>
+      </button>
+      <a href="admin.html" class="nav-auth hidden md:flex items-center gap-1.5 text-xs font-medium rounded-full px-3 py-2 border" title="Admin panel">
+        <span class="iconify text-sm" data-icon="mdi:shield-lock-outline"></span>
+        <span>Admin</span>
+      </a>
+      <button onclick="openAuth('login')" id="authBtn" class="nav-auth hidden md:flex items-center gap-1.5 text-xs font-medium rounded-full px-4 py-2 border">
+        <span class="iconify text-sm" data-icon="mdi:account-outline"></span>
+        <span id="authBtnText">Kirish</span>
+      </button>
+      <button onclick="toggleMobMenu()" class="md:hidden nav-icon w-10 h-10 rounded-full flex items-center justify-center">
+        <span class="iconify text-[22px]" data-icon="mdi:menu" id="mobMenuIcon"></span>
+      </button>
+    </div>
+  </div>
+  <div id="mobMenu" class="hidden md:hidden px-5 py-4 space-y-1">
+    <a href="#katalog" onclick="closeMobMenu()" class="block text-sm text-white py-2.5 font-light">Katalog</a>
+    <a href="#maxsus" onclick="closeMobMenu()" class="block text-sm text-white py-2.5 font-light">Maxsus zakaz</a>
+    <a href="#boglanish" onclick="closeMobMenu()" class="block text-sm text-white py-2.5 font-light">Bog'lanish</a>
+    <button onclick="openAuth('login');closeMobMenu()" class="w-full text-left text-sm text-white py-2.5 flex items-center gap-2 font-light"><span class="iconify" data-icon="mdi:account-outline"></span> Kirish / Ro'yxatdan o'tish</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="relative min-h-[100svh] flex items-center overflow-hidden bg-slate-900 dark:bg-[#060D1B] dt">
+  <img src="https://picsum.photos/seed/fashion-elegant-dark/1600/900.jpg" alt="" class="absolute inset-0 w-full h-full object-cover opacity-35">
+  <div class="absolute inset-0 bg-gradient-to-r from-slate-900/95 via-slate-900/70 to-slate-900/20 dark:from-[#060D1B]/95 dark:via-[#060D1B]/70 dt"></div>
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-5 lg:px-8 py-28 sm:py-32 w-full">
+    <div class="max-w-lg">
+      <p class="fade-up text-[10px] sm:text-[11px] uppercase tracking-[0.25em] text-brand-400 font-medium mb-4 sm:mb-5">Yangi kolleksiya 2025</p>
+      <h1 class="fade-up fd1 font-display text-[2.5rem] sm:text-5xl md:text-6xl lg:text-7xl text-white font-medium leading-[1.05] tracking-tight mb-5 sm:mb-6">Uslubingizni<br><em class="font-normal italic text-brand-300">jingalak</em> qiling</h1>
+      <p class="fade-up fd2 text-sm sm:text-base md:text-lg text-slate-300/80 font-light leading-relaxed mb-7 sm:mb-8 max-w-md">Tayyor kiyimlar yoki o'lchamingizga mos maxsus tikish — sifat va qulay narxlar.</p>
+      <div class="fade-up fd3 flex flex-col sm:flex-row gap-3">
+        <a href="#katalog" class="inline-flex items-center justify-center gap-2 bg-white text-slate-900 text-sm font-medium px-7 py-3.5 rounded-full active:scale-[.98] transition-all">Katalogga o'tish <span class="iconify" data-icon="mdi:arrow-right"></span></a>
+        <a href="#maxsus" class="inline-flex items-center justify-center gap-2 border border-white/25 text-white text-sm font-medium px-7 py-3.5 rounded-full active:bg-white/10 transition-all">Maxsus zakaz</a>
+      </div>
+    </div>
+  </div>
+  <div class="absolute bottom-6 left-1/2 -translate-x-1/2 sm:bottom-8 flex flex-col items-center gap-1 sm:hidden" style="animation:scrollP 2s ease-in-out infinite"><span class="text-[9px] uppercase tracking-widest text-white/30">Pastga</span><span class="iconify text-white/30 text-lg" data-icon="mdi:chevron-down"></span></div>
+</section>
+
+<!-- KATALOG -->
+<section id="katalog" class="py-14 sm:py-20 md:py-28 px-4 sm:px-5 lg:px-8 bg-slate-50 dark:bg-[#0B1120] dt">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-8 sm:mb-10">
+      <p class="fade-up text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-brand-600 dark:text-brand-400 font-medium mb-2 sm:mb-3 dt">Mahsulotlar</p>
+      <h2 class="fade-up fd1 font-display text-2xl sm:text-3xl md:text-4xl text-slate-900 dark:text-white font-medium tracking-tight dt">Kiyimlar <em class="italic font-normal text-slate-500 dark:text-slate-400 dt">katalogi</em></h2>
+    </div>
+    <div class="fade-up fd2 -mx-4 sm:mx-0 px-4 sm:px-0 border-b border-slate-200 dark:border-slate-700 mb-6 sm:mb-10 dt">
+      <div class="flex gap-5 sm:gap-6 overflow-x-auto no-scrollbar">
+        <button class="cat-tab active text-xs sm:text-sm py-3 px-0.5 dt" onclick="filterCat('all',this)">Hammasi</button>
+        <button class="cat-tab text-xs sm:text-sm py-3 px-0.5 text-slate-400 dt" onclick="filterCat('koylak',this)">Koylaklar</button>
+        <button class="cat-tab text-xs sm:text-sm py-3 px-0.5 text-slate-400 dt" onclick="filterCat('kostyum',this)">Kostyumlar</button>
+        <button class="cat-tab text-xs sm:text-sm py-3 px-0.5 text-slate-400 dt" onclick="filterCat('shim',this)">Shimlar</button>
+        <button class="cat-tab text-xs sm:text-sm py-3 px-0.5 text-slate-400 dt" onclick="filterCat('rubashka',this)">Rubashkalar</button>
+        <button class="cat-tab text-xs sm:text-sm py-3 px-0.5 text-slate-400 dt" onclick="filterCat('ustki',this)">Ustki kiyim</button>
+      </div>
+    </div>
+    <div id="prodGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5 md:gap-6"></div>
+  </div>
+</section>
+
+<!-- MAXSUS ZAKAZ -->
+<section id="maxsus" class="py-14 sm:py-20 md:py-28 px-4 sm:px-5 lg:px-8 bg-white dark:bg-[#0F172A] dt">
+  <div class="max-w-5xl mx-auto">
+    <div class="text-center mb-8 sm:mb-12">
+      <p class="fade-up text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-brand-600 dark:text-brand-400 font-medium mb-2 sm:mb-3 dt">Individual tikish</p>
+      <h2 class="fade-up fd1 font-display text-2xl sm:text-3xl md:text-4xl text-slate-900 dark:text-white font-medium tracking-tight dt">Maxsus <em class="italic font-normal text-slate-500 dark:text-slate-400 dt">zakaz berish</em></h2>
+      <p class="fade-up fd2 text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-light mt-2 sm:mt-3 max-w-md mx-auto px-4 dt">O'lchamlaringizni kiriting — har qanday model, har qanday o'lcham.</p>
+    </div>
+    <div class="fade-up fd3 bg-slate-50 dark:bg-[#1E293B] rounded-xl sm:rounded-2xl border border-slate-200/80 dark:border-slate-700/80 overflow-hidden dt">
+      <div class="grid grid-cols-1 lg:grid-cols-5">
+        <div class="lg:col-span-2 relative overflow-hidden hidden lg:block"><img src="https://picsum.photos/seed/tailor-measuring-fabric/700/900.jpg" alt="" class="w-full h-full object-cover"><div class="absolute inset-0 bg-gradient-to-r from-transparent to-white/20"></div><div class="absolute bottom-6 left-6 right-6"><div class="bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm rounded-xl p-4 border border-white/50 dark:border-slate-700"><p class="text-xs text-slate-500 dark:text-slate-400 font-light mb-1 dt">O'rtacha tayyorlash vaqti</p><p class="text-lg font-display font-medium text-slate-900 dark:text-white dt">3–7 <span class="text-sm font-sans font-normal text-slate-500 dark:text-slate-400 dt">kun</span></p></div></div></div>
+        <div class="lg:col-span-3 p-5 sm:p-6 md:p-10">
+          <form id="customForm" class="space-y-5" novalidate>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div><label class="block text-[10px] sm:text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5 sm:mb-2 dt">Kiyim turi</label><select required class="w-full border border-slate-200 dark:border-slate-600 rounded-xl px-3 sm:px-4 py-3 text-sm bg-white dark:bg-slate-800 dt"><option value="" disabled selected>Tanlang...</option><option>Koylak</option><option>Kostyum (erkak)</option><option>Kostyum (ayol)</option><option>Shim</option><option>Rubashka</option><option>Palto / Kurtka</option><option>Chapan / Uchburchak</option><option>Boshqa...</option></select></div>
+              <div><label class="block text-[10px] sm:text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5 sm:mb-2 dt">Mato turi</label><select required class="w-full border border-slate-200 dark:border-slate-600 rounded-xl px-3 sm:px-4 py-3 text-sm bg-white dark:bg-slate-800 dt"><option value="" disabled selected>Tanlang...</option><option>Paxta</option><option>Ipak</option><option>Linen (zig'ir)</option><option>Atlas / Satin</option><option>Jeans mato</option><option>Trikotaj</option><option>Shoyi</option><option>Mijozning matosi</option></select></div>
+            </div>
+            <div><label class="block text-[10px] sm:text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5 sm:mb-2 dt">Rang</label><input type="text" required placeholder="Masalan: ko'k, qora, pushti..." class="w-full border border-slate-200 dark:border-slate-600 rounded-xl px-3 sm:px-4 py-3 text-sm bg-white dark:bg-slate-800 dt"></div>
+            <div>
+              <label class="block text-[10px] sm:text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2 sm:mb-3 dt">O'lchamlaringiz <span class="normal-case tracking-normal font-light text-slate-400">(aniq o'lchov formasi)</span></label>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 p-4 rounded-xl bg-slate-50/50 dark:bg-slate-800/30 border border-slate-100 dark:border-slate-700/50">
+                <div><label class="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 mb-1.5 block dt">Bo'y</label><div class="relative group"><input type="number" placeholder="170" class="w-full border border-slate-200 dark:border-slate-600 rounded-lg pl-3 pr-8 py-2 text-sm bg-white dark:bg-slate-800 group-hover:border-brand-400 dt transition-colors"><span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-medium text-slate-400 pointer-events-none dt">sm</span></div></div>
+                <div><label class="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 mb-1.5 block dt">Ko'krak</label><div class="relative group"><input type="number" placeholder="96" class="w-full border border-slate-200 dark:border-slate-600 rounded-lg pl-3 pr-8 py-2 text-sm bg-white dark:bg-slate-800 group-hover:border-brand-400 dt transition-colors"><span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-medium text-slate-400 pointer-events-none dt">sm</span></div></div>
+                <div><label class="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 mb-1.5 block dt">Bel</label><div class="relative group"><input type="number" placeholder="80" class="w-full border border-slate-200 dark:border-slate-600 rounded-lg pl-3 pr-8 py-2 text-sm bg-white dark:bg-slate-800 group-hover:border-brand-400 dt transition-colors"><span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-medium text-slate-400 pointer-events-none dt">sm</span></div></div>
+                <div><label class="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 mb-1.5 block dt">Son</label><div class="relative group"><input type="number" placeholder="100" class="w-full border border-slate-200 dark:border-slate-600 rounded-lg pl-3 pr-8 py-2 text-sm bg-white dark:bg-slate-800 group-hover:border-brand-400 dt transition-colors"><span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-medium text-slate-400 pointer-events-none dt">sm</span></div></div>
+                <div><label class="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 mb-1.5 block dt">Yelka</label><div class="relative group"><input type="number" placeholder="42" class="w-full border border-slate-200 dark:border-slate-600 rounded-lg pl-3 pr-8 py-2 text-sm bg-white dark:bg-slate-800 group-hover:border-brand-400 dt transition-colors"><span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-medium text-slate-400 pointer-events-none dt">sm</span></div></div>
+                <div><label class="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 mb-1.5 block dt">Qo'l</label><div class="relative group"><input type="number" placeholder="60" class="w-full border border-slate-200 dark:border-slate-600 rounded-lg pl-3 pr-8 py-2 text-sm bg-white dark:bg-slate-800 group-hover:border-brand-400 dt transition-colors"><span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-medium text-slate-400 pointer-events-none dt">sm</span></div></div>
+                <div><label class="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 mb-1.5 block dt">Oyoq</label><div class="relative group"><input type="number" placeholder="100" class="w-full border border-slate-200 dark:border-slate-600 rounded-lg pl-3 pr-8 py-2 text-sm bg-white dark:bg-slate-800 group-hover:border-brand-400 dt transition-colors"><span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-medium text-slate-400 pointer-events-none dt">sm</span></div></div>
+                <div><label class="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 mb-1.5 block dt">Bo'yin</label><div class="relative group"><input type="number" placeholder="38" class="w-full border border-slate-200 dark:border-slate-600 rounded-lg pl-3 pr-8 py-2 text-sm bg-white dark:bg-slate-800 group-hover:border-brand-400 dt transition-colors"><span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-medium text-slate-400 pointer-events-none dt">sm</span></div></div>
+                <div><label class="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 mb-1.5 block dt">Beldan past</label><div class="relative group"><input type="number" placeholder="105" class="w-full border border-slate-200 dark:border-slate-600 rounded-lg pl-3 pr-8 py-2 text-sm bg-white dark:bg-slate-800 group-hover:border-brand-400 dt transition-colors"><span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-medium text-slate-400 pointer-events-none dt">sm</span></div></div>
+              </div>
+            </div>
+            <div><label class="block text-[10px] sm:text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5 sm:mb-2 dt">Qo'shimcha izoh</label><textarea rows="3" placeholder="Model, dizayn yoki boshqa istaklar..." class="w-full border border-slate-200 dark:border-slate-600 rounded-xl px-3 sm:px-4 py-3 text-sm bg-white dark:bg-slate-800 resize-none dt"></textarea></div>
+            <div><label class="block text-[10px] sm:text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5 sm:mb-2 dt">Telefon raqam</label><input type="tel" required placeholder="+998 90 123 45 67" class="w-full border border-slate-200 dark:border-slate-600 rounded-xl px-3 sm:px-4 py-3 text-sm bg-white dark:bg-slate-800 dt"></div>
+            <button type="submit" class="w-full bg-slate-900 dark:bg-white active:bg-slate-700 dark:active:bg-slate-200 text-white dark:text-slate-900 text-sm font-medium py-3.5 rounded-full transition-all flex items-center justify-center gap-2 dt">Zakazni yuborish <span class="iconify" data-icon="mdi:send-outline"></span></button>
+            <p class="text-[10px] sm:text-[11px] text-slate-400 dark:text-slate-500 text-center font-light dt">1 soat ichida bog'lanamiz</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOGLANISH -->
+<section id="boglanish" class="py-14 sm:py-20 md:py-28 px-4 sm:px-5 lg:px-8 bg-slate-50 dark:bg-[#0B1120] dt">
+  <div class="max-w-5xl mx-auto">
+    <div class="text-center mb-8 sm:mb-12">
+      <p class="fade-up text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-brand-600 dark:text-brand-400 font-medium mb-2 dt">Aloqa</p>
+      <h2 class="fade-up fd1 font-display text-2xl sm:text-3xl md:text-4xl text-slate-900 dark:text-white font-medium tracking-tight dt">Bog'lanish</h2>
+    </div>
+    <div class="fade-up fd2 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+      <div class="bg-white dark:bg-[#1E293B] rounded-xl sm:rounded-2xl border border-slate-200/80 dark:border-slate-700/80 p-5 sm:p-6 text-center dt"><div class="w-11 h-11 rounded-full bg-brand-50 dark:bg-brand-900/30 flex items-center justify-center mx-auto mb-3"><span class="iconify text-lg sm:text-xl text-brand-600 dark:text-brand-400" data-icon="mdi:map-marker-outline"></span></div><h4 class="text-sm font-medium text-slate-900 dark:text-white mb-1 dt">Manzil</h4><p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-light dt">Toshkent, Amir Temur ko'chasi, 15-uy</p></div>
+      <div class="bg-white dark:bg-[#1E293B] rounded-xl sm:rounded-2xl border border-slate-200/80 dark:border-slate-700/80 p-5 sm:p-6 text-center dt"><div class="w-11 h-11 rounded-full bg-brand-50 dark:bg-brand-900/30 flex items-center justify-center mx-auto mb-3"><span class="iconify text-lg sm:text-xl text-brand-600 dark:text-brand-400" data-icon="mdi:phone-outline"></span></div><h4 class="text-sm font-medium text-slate-900 dark:text-white mb-1 dt">Telefon</h4><p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-light dt">+998 90 123 45 67</p></div>
+      <div class="bg-white dark:bg-[#1E293B] rounded-xl sm:rounded-2xl border border-slate-200/80 dark:border-slate-700/80 p-5 sm:p-6 text-center dt"><div class="w-11 h-11 rounded-full bg-brand-50 dark:bg-brand-900/30 flex items-center justify-center mx-auto mb-3"><span class="iconify text-lg sm:text-xl text-brand-600 dark:text-brand-400" data-icon="mdi:clock-outline"></span></div><h4 class="text-sm font-medium text-slate-900 dark:text-white mb-1 dt">Ish vaqti</h4><p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-light dt">Dush–Shan: 09:00 – 20:00</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-slate-900 dark:bg-[#060D1B] text-white py-10 sm:py-14 px-4 sm:px-5 lg:px-8 dt">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-8 mb-8 sm:mb-10">
+      <div class="col-span-2 sm:col-span-2"><span class="font-display text-xl sm:text-2xl font-semibold">ELEGANCE</span><p class="text-xs sm:text-sm text-slate-400 font-light mt-2 sm:mt-3 max-w-sm leading-relaxed">Sifatli kiyimlar va maxsus tikish xizmati.</p></div>
+      <div><h4 class="text-[10px] sm:text-xs uppercase tracking-wider text-slate-400 font-medium mb-3 sm:mb-4">Sahifalar</h4><div class="space-y-1.5 sm:space-y-2"><a href="#katalog" class="block text-xs sm:text-sm text-slate-400 hover:text-white transition-colors font-light">Katalog</a><a href="#maxsus" class="block text-xs sm:text-sm text-slate-400 hover:text-white transition-colors font-light">Maxsus zakaz</a><a href="#boglanish" class="block text-xs sm:text-sm text-slate-400 hover:text-white transition-colors font-light">Bog'lanish</a></div></div>
+      <div><h4 class="text-[10px] sm:text-xs uppercase tracking-wider text-slate-400 font-medium mb-3 sm:mb-4">Ijtimoiy</h4><div class="flex gap-2.5"><a href="#" class="w-9 h-9 rounded-full border border-slate-700 flex items-center justify-center text-slate-400 hover:text-white hover:border-brand-500 transition-all active:scale-95"><span class="iconify text-sm" data-icon="mdi:instagram"></span></a><a href="#" class="w-9 h-9 rounded-full border border-slate-700 flex items-center justify-center text-slate-400 hover:text-white hover:border-brand-500 transition-all active:scale-95"><span class="iconify text-sm" data-icon="mdi:telegram"></span></a><a href="#" class="w-9 h-9 rounded-full border border-slate-700 flex items-center justify-center text-slate-400 hover:text-white hover:border-brand-500 transition-all active:scale-95"><span class="iconify text-sm" data-icon="mdi:phone"></span></a></div></div>
+    </div>
+    <div class="border-t border-slate-800 pt-5 flex flex-col sm:flex-row justify-between items-center gap-2"><p class="text-[10px] sm:text-[11px] text-slate-500 font-light">© 2025 ELEGANCE</p><p class="text-[10px] sm:text-[11px] text-slate-500 font-light">O'zbekistonda ishlab chiqarilgan</p></div>
+  </div>
+</footer>
+
+<!-- AUTH MODAL -->
+<div id="authModal" class="fixed inset-0 z-[80] flex flex-col justify-end sm:justify-center items-center p-0 sm:p-4 hidden">
+  <div class="modal-bg absolute inset-0" onclick="closeAuth()"></div>
+  <div class="relative w-full sm:max-w-md bg-white dark:bg-[#0F172A] sm:rounded-2xl shadow-2xl overflow-hidden max-h-[92vh] sm:max-h-[90vh] flex flex-col rounded-t-2xl sm:rounded-b-2xl dt qv-anim">
+    <div class="flex-shrink-0 w-10 h-1 rounded-full bg-slate-200 dark:bg-slate-700 mx-auto mt-3 sm:hidden dt"></div>
+    <div class="flex border-b border-slate-100 dark:border-slate-700 flex-shrink-0 dt relative">
+      <button id="loginTab" onclick="authTab('login')" class="flex-1 py-3.5 sm:py-4 text-sm font-medium text-slate-900 dark:text-white border-b-2 border-slate-900 dark:border-white transition-all dt">Kirish</button>
+      <button id="regTab" onclick="authTab('register')" class="flex-1 py-3.5 sm:py-4 text-sm font-medium text-slate-400 border-b-2 border-transparent transition-all dt pr-10 sm:pr-14">Ro'yxatdan o'tish</button>
+      <button onclick="closeAuth()" class="absolute top-1/2 -translate-y-1/2 right-3 sm:right-4 w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center transition-colors z-10 dt"><span class="iconify text-slate-500 dark:text-slate-400" data-icon="mdi:close"></span></button>
+    </div>
+    <div class="overflow-y-auto flex-1 custom-scrollbar">
+      <div id="loginForm" class="px-5 py-6 sm:p-6 md:p-8">
+        <form onsubmit="doLogin(event)" class="space-y-5" novalidate>
+          <div>
+            <label class="block text-[10px] sm:text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5 dt">Telefon yoki email</label>
+            <input type="text" required placeholder="+998 90 123 45 67" class="w-full border border-slate-200 dark:border-slate-600 rounded-xl px-3.5 sm:px-4 py-3 text-sm bg-white dark:bg-slate-800 dt">
+          </div>
+          <div>
+            <label class="block text-[10px] sm:text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5 dt">Parol</label>
+            <div class="relative">
+              <input type="password" required placeholder="••••••••" id="lPass" class="w-full border border-slate-200 dark:border-slate-600 rounded-xl px-3.5 sm:px-4 py-3 text-sm bg-white dark:bg-slate-800 pr-11 dt">
+              <button type="button" onclick="togPass('lPass',this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 p-1"><span class="iconify text-lg" data-icon="mdi:eye-off-outline"></span></button>
+            </div>
+          </div>
+          <div class="flex justify-between items-center">
+            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="w-4 h-4 rounded border-slate-300 dark:border-slate-600 text-brand-500"><span class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-light dt">Eslab qolish</span></label>
+            <a href="#" class="text-[11px] sm:text-xs text-brand-600 dark:text-brand-400 font-medium">Parolni unutdingizmi?</a>
+          </div>
+          <button type="submit" class="w-full bg-slate-900 dark:bg-white active:bg-slate-700 dark:active:bg-slate-200 text-white dark:text-slate-900 text-sm font-medium py-3.5 rounded-full transition-all dt mt-2">Kirish</button>
+        </form>
+      </div>
+      <div id="regForm" class="px-5 py-6 sm:p-6 md:p-8 hidden">
+        <form onsubmit="doReg(event)" class="space-y-5" novalidate>
+          <div>
+            <label class="block text-[10px] sm:text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5 dt">Ismingiz</label>
+            <input type="text" required placeholder="Ism" class="w-full border border-slate-200 dark:border-slate-600 rounded-xl px-3.5 sm:px-4 py-3 text-sm bg-white dark:bg-slate-800 dt">
+          </div>
+          <div>
+            <label class="block text-[10px] sm:text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5 dt">Telefon</label>
+            <input type="tel" required placeholder="+998 90 123 45 67" class="w-full border border-slate-200 dark:border-slate-600 rounded-xl px-3.5 sm:px-4 py-3 text-sm bg-white dark:bg-slate-800 dt">
+          </div>
+          <div>
+            <label class="block text-[10px] sm:text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5 dt">Email</label>
+            <input type="email" required placeholder="email@misol.com" class="w-full border border-slate-200 dark:border-slate-600 rounded-xl px-3.5 sm:px-4 py-3 text-sm bg-white dark:bg-slate-800 dt">
+          </div>
+          <div>
+            <label class="block text-[10px] sm:text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5 dt">Parol</label>
+            <div class="relative">
+              <input type="password" required placeholder="Kamida 6 belgi" id="rPass" minlength="6" class="w-full border border-slate-200 dark:border-slate-600 rounded-xl px-3.5 sm:px-4 py-3 text-sm bg-white dark:bg-slate-800 pr-11 dt">
+              <button type="button" onclick="togPass('rPass',this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 p-1"><span class="iconify text-lg" data-icon="mdi:eye-off-outline"></span></button>
+            </div>
+          </div>
+          <div>
+            <label class="block text-[10px] sm:text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5 dt">Parolni takrorlang</label>
+            <input type="password" required placeholder="••••••••" id="rPass2" class="w-full border border-slate-200 dark:border-slate-600 rounded-xl px-3.5 sm:px-4 py-3 text-sm bg-white dark:bg-slate-800 dt">
+          </div>
+          <button type="submit" class="w-full bg-slate-900 dark:bg-white active:bg-slate-700 dark:active:bg-slate-200 text-white dark:text-slate-900 text-sm font-medium py-3.5 rounded-full transition-all dt mt-2">Ro'yxatdan o'tish</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CART SIDEBAR -->
+<div id="cartSidebar" class="fixed inset-0 z-[70] hidden">
+  <div class="modal-bg absolute inset-0" onclick="closeCart()"></div>
+  <div class="absolute top-0 right-0 h-full w-full sm:max-w-md bg-white dark:bg-[#0F172A] shadow-2xl flex flex-col dt side-anim">
+    <div class="flex items-center justify-between px-4 sm:px-6 py-4 border-b border-slate-100 dark:border-slate-700 flex-shrink-0 dt">
+      <h3 class="text-base sm:text-lg font-display font-medium text-slate-900 dark:text-white dt">Savat <span id="cartCnt" class="text-xs sm:text-sm font-sans font-normal text-slate-400">(0)</span></h3>
+      <button onclick="closeCart()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center transition-colors dt"><span class="iconify text-slate-500 dark:text-slate-400" data-icon="mdi:close"></span></button>
+    </div>
+    <div id="cartItems" class="flex-1 overflow-y-auto px-4 sm:px-6 py-3 sm:py-4">
+      <div class="flex flex-col items-center justify-center h-full text-center">
+        <span class="iconify text-4xl sm:text-5xl text-slate-200 dark:text-slate-700 mb-2" data-icon="mdi:shopping-outline"></span>
+        <p class="text-xs sm:text-sm text-slate-400 dark:text-slate-500 font-light dt">Savat bo'sh</p>
+      </div>
+    </div>
+    <div id="cartFoot" class="hidden border-t border-slate-100 dark:border-slate-700 px-4 sm:px-6 py-4 sm:py-5 space-y-3 sm:space-y-4 flex-shrink-0" style="padding-bottom:calc(1rem + env(safe-area-inset-bottom,0))">
+      <div class="flex justify-between items-center">
+        <span class="text-sm text-slate-500 dark:text-slate-400 dt">Jami:</span>
+        <span id="cartTotal" class="text-lg sm:text-xl font-display font-medium text-slate-900 dark:text-white dt">0 so'm</span>
+      </div>
+      <button onclick="checkout()" class="w-full bg-brand-600 active:bg-brand-700 text-white text-sm font-medium py-3.5 rounded-full transition-all flex items-center justify-center gap-2">Buyurtma berish <span class="iconify" data-icon="mdi:arrow-right"></span></button>
+    </div>
+  </div>
+</div>
+
+<!-- QUICK VIEW MODAL -->
+<div id="qvModal" class="fixed inset-0 z-[60] flex items-center justify-center p-0 sm:p-4 md:p-8 hidden">
+  <div class="modal-bg absolute inset-0" onclick="closeQV()"></div>
+  <div class="relative w-full h-full sm:h-auto sm:max-h-[90vh] lg:max-h-[85vh] max-w-5xl bg-white dark:bg-[#0F172A] sm:rounded-2xl shadow-2xl overflow-hidden flex flex-col md:flex-row dt qv-anim">
+    <button onclick="closeQV()" class="absolute top-3 right-3 sm:top-4 sm:right-4 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/30 sm:bg-slate-100 dark:sm:bg-slate-800 backdrop-blur-sm flex items-center justify-center transition-colors dt"><span class="iconify text-white sm:text-slate-500 dark:sm:text-slate-400 text-xl sm:text-lg" data-icon="mdi:close"></span></button>
+    
+    <div class="w-full md:w-5/12 lg:w-[45%] h-[40vh] md:h-auto flex-shrink-0 bg-slate-100 dark:bg-slate-800 relative dt">
+      <img id="qvImg" src="" alt="" class="absolute inset-0 w-full h-full object-cover">
+    </div>
+    
+    <div class="w-full md:w-7/12 lg:w-[55%] flex-1 overflow-y-auto custom-scrollbar">
+      <div class="p-5 sm:p-6 md:p-8 lg:p-10">
+        <div class="max-w-xl mx-auto">
+          <span id="qvCat" class="text-[10px] sm:text-xs uppercase tracking-wider text-brand-600 dark:text-brand-400 font-medium mb-1 sm:mb-2 block dt"></span>
+          <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 sm:gap-4 mb-3 sm:mb-4">
+            <h3 id="qvName" class="font-display text-2xl sm:text-3xl md:text-4xl text-slate-900 dark:text-white font-medium dt"></h3>
+            <p id="qvPrice" class="text-xl sm:text-2xl md:text-3xl text-slate-900 dark:text-white font-medium flex-shrink-0 dt"></p>
+          </div>
+          <p id="qvDesc" class="text-sm sm:text-base text-slate-500 dark:text-slate-400 font-light leading-relaxed mb-6 sm:mb-8 dt"></p>
+          <div class="mb-6 sm:mb-8">
+            <label class="block text-[10px] sm:text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2 sm:mb-3 dt">O'lchamni tanlang</label>
+            <div id="qvSizes" class="flex flex-wrap gap-2 sm:gap-2.5"></div>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 mb-8 sm:mb-10">
+            <div class="flex items-center gap-3">
+              <button onclick="qvQtyCh(-1)" class="w-11 h-11 rounded-xl border border-slate-200 dark:border-slate-600 flex items-center justify-center active:bg-slate-50 dark:active:bg-slate-700 dt"><span class="iconify text-slate-500 dark:text-slate-400" data-icon="mdi:minus"></span></button>
+              <span id="qvQty" class="text-sm font-medium text-slate-900 dark:text-white w-6 text-center dt">1</span>
+              <button onclick="qvQtyCh(1)" class="w-11 h-11 rounded-xl border border-slate-200 dark:border-slate-600 flex items-center justify-center active:bg-slate-50 dark:active:bg-slate-700 dt"><span class="iconify text-slate-500 dark:text-slate-400" data-icon="mdi:plus"></span></button>
+            </div>
+            <button onclick="addFromQV()" class="flex-1 sm:max-w-xs bg-slate-900 dark:bg-white active:bg-slate-700 dark:active:bg-slate-200 text-white dark:text-slate-900 text-sm font-medium py-3.5 rounded-full transition-all flex items-center justify-center gap-2 dt">Savatga qo'shish <span class="iconify" data-icon="mdi:shopping-outline"></span></button>
+          </div>
+          <div class="border-t border-slate-100 dark:border-slate-700 pt-6 sm:pt-8 dt">
+            <h4 class="text-base sm:text-lg font-display font-medium text-slate-900 dark:text-white mb-4 sm:mb-6 dt">Izohlar <span id="qvCommCount" class="text-sm font-sans font-normal text-slate-400 dark:text-slate-500 dt">(0)</span></h4>
+            <div class="bg-slate-50 dark:bg-slate-800/50 rounded-xl p-4 sm:p-5 mb-5 sm:mb-6 dt">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-9 h-9 rounded-full bg-brand-100 dark:bg-brand-900/40 flex items-center justify-center flex-shrink-0"><span class="iconify text-brand-600 dark:text-brand-400 text-sm" data-icon="mdi:account"></span></div>
+                <input type="text" id="commName" placeholder="Ismingiz" class="flex-1 border border-slate-200 dark:border-slate-600 rounded-lg px-3 py-2 text-sm bg-white dark:bg-slate-800 dt">
+              </div>
+              <div class="flex items-center gap-1 mb-3">
+                <span class="text-[11px] text-slate-400 dark:text-slate-500 mr-2 dt">Baholang:</span>
+                <span id="starContainer" class="flex gap-0.5"></span>
+                <span id="starText" class="text-[11px] text-slate-400 dark:text-slate-500 ml-2 dt">0/5</span>
+              </div>
+              <textarea id="commText" rows="3" placeholder="Mahsulot haqida fikringiz..." class="w-full border border-slate-200 dark:border-slate-600 rounded-lg px-3 py-2.5 text-sm bg-white dark:bg-slate-800 resize-none mb-3 dt"></textarea>
+              <button onclick="addComment()" class="w-full sm:w-auto bg-brand-600 active:bg-brand-700 text-white text-sm font-medium px-5 py-2.5 rounded-full transition-all flex items-center justify-center gap-2">Yuborish <span class="iconify" data-icon="mdi:send-outline"></span></button>
+            </div>
+            <div id="commList" class="space-y-4"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== MA'LUMOTLAR (Admin panel bilan sinxronizatsiya) =====
+const defaultProds = [
+  {id:1,name:"Klassik Paxta Koylak",cat:"koylak",price:185000,img:"https://picsum.photos/seed/cotton-dress-white/600/800.jpg",sizes:["XS","S","M","L","XL","XXL","XXXL"],desc:"100% tabiiy yengil paxta matodan ishlangan. Har kungi sayr va uchrashuvlar uchun eng zo'r tanlov, teringiz nafas oladi va issiq kunlarda ham salqinlik baxsh etadi."},
+  {id:2,name:"Ipak Kechki Koylak",cat:"koylak",price:450000,img:"https://picsum.photos/seed/silk-evening-gown/600/800.jpg",sizes:["XS","S","M","L","XL","XXL"],desc:"Nafis ipak matodan tikilgan hashamatli kechki ko'ylak. Maxsus tadbirlar, to'y va bayramlar uchun sizning jozibangizni yanada oshiradi."},
+  {id:3,name:"Tabiiy Zig'ir Koylak",cat:"koylak",price:220000,img:"https://picsum.photos/seed/linen-dress-beige/600/800.jpg",sizes:["S","M","L","XL","XXL","XXXL"],desc:"Yuqori sifatli zig'ir (linen) matosidan tayyorlangan nafis dizayn. Minimalistik uslubni hush ko'ruvchilar uchun ideal yechim."},
+  {id:4,name:"Premium Erkaklar Kostyumi",cat:"kostyum",price:520000,img:"https://picsum.photos/seed/classic-suit-dark/600/800.jpg",sizes:["XS","S","M","L","XL","XXL","XXXL"],desc:"Klassik bichimdagi erkaklar kostyumi. Ish uchrashuvlari hamda rasmiy tadbirlarda ishonch bilan qadam tashlashingiz uchun maxsus ishlab chiqilgan."},
+  {id:5,name:"Elegant Ayollar Kostyumi",cat:"kostyum",price:480000,img:"https://picsum.photos/seed/women-suit-elegant/600/800.jpg",sizes:["XS","S","M","L","XL","XXL"],desc:"Zamonaviy va kuchli ayollar image'ini ta'kidlovchi nafis kostyum. Ofis sharoitida ham, kechki ziyofatlarda ham bemalol kiysa bo'ladi."},
+  {id:6,name:"Erkin Boshli Jeans Shim",cat:"shim",price:195000,img:"https://picsum.photos/seed/jeans-pants-blue/600/800.jpg",sizes:["XS","S","M","L","XL","XXL","XXXL"],desc:"Zamonaviy kesimga ega bo'lgan original jinsi shim. Har qanday oyoq kiyim va ustki kiyimlar bilan juda oson moslashadi."},
+  {id:7,name:"Klassik Ishchi Shim",cat:"shim",price:230000,img:"https://picsum.photos/seed/classic-trousers/600/800.jpg",sizes:["XS","S","M","L","XL","XXL","XXXL"],desc:"Paxta va elastan qorishmasidan iborat bo'lgan klassik shim. Ishlatishga qulay, harakatlanish uchun to'siq bo'lmaydi va doim shaklini saqlaydi."},
+  {id:8,name:"Oq Paxta Rubashka",cat:"rubashka",price:165000,img:"https://picsum.photos/seed/white-shirt-clean/600/800.jpg",sizes:["XS","S","M","L","XL","XXL","XXXL"],desc:"Oq paxtadan ishlangan universal qulay rubashka. Ham jinsi shimlar, ham klassik ust-bosh bilan mukammal uyg'unlashadi."},
+  {id:9,name:"Linen Keng Rubashka",cat:"rubashka",price:180000,img:"https://picsum.photos/seed/oversized-shirt-linen/600/800.jpg",sizes:["S","M","L","XL","XXL"],desc:"Oversize uslubidagi keng kesimli zig'ir rubashka. Yoz faslida qulaylik izlaganlar uchun maxsus kolleksiya."},
+  {id:10,name:"Kuzgi Qalin Palto",cat:"ustki",price:650000,img:"https://picsum.photos/seed/overcoat-camel/600/800.jpg",sizes:["S","M","L","XL","XXL","XXXL"],desc:"Premium jundan tikilgan sovuq qish va kuz oylari uchun mukammal palto. Issiqlikni yaxshi saqlaydi va bashang ko'rinish beradi."},
+  {id:11,name:"Yengil Trikotaj Kurtka",cat:"ustki",price:290000,img:"https://picsum.photos/seed/knit-jacket-black/600/800.jpg",sizes:["XS","S","M","L","XL","XXL"],desc:"Bahar va kuzning salqin ob-havolariga mo'ljallangan yengil trikotaj kurtka. Juda yumshoq va barcha yoshdagilarga mos keladi."},
+  {id:12,name:"Milliy uslubdagi Chapan",cat:"ustki",price:350000,img:"https://picsum.photos/seed/traditional-chapan/600/800.jpg",sizes:["S","M","L","XL","XXL","XXXL"],desc:"Tarixiy va zamonaviy uslublarning uyg'unlashuvi natijasida yaratilgan o'zbek milliy qishki choponi. O'ziga xos chiroyli naqshlari bor."}
+];
+let prods;
+try { const _s=localStorage.getItem('elegance_products'); prods=_s?JSON.parse(_s):[...defaultProds]; if(!Array.isArray(prods)||!prods.length) prods=[...defaultProds]; } catch(e){ prods=[...defaultProds]; }
+
+
+const commentsDB = {
+  1:[{name:"Dilshod",rating:5,text:"Juda yaxshi koylak.",date:"2 kun oldin"},{name:"Madina",rating:4,text:"Ko'rinishi chiroyli.",date:"1 hafta oldin"}],
+  4:[{name:"Jasur",rating:5,text:"Kostyum juda yaxshi!",date:"5 kun oldin"}],
+  8:[{name:"Nozima",rating:4,text:"Erimga oldim, yoqdi.",date:"3 kun oldin"},{name:"Sardor",rating:5,text:"Sifat a'lo.",date:"1 kun oldin"}]
+};
+
+// ===== HOLAT =====
+let cart = [];
+let curUser = null;
+let qvP = null;
+let qvS = null;
+let qvQ = 1;
+let starRating = 0;
+let curCat = 'all';
+
+const catLabel = {koylak:'Koylak',kostyum:'Kostyum',shim:'Shim',rubashka:'Rubashka',ustki:'Ustki kiyim'};
+const fmtP = n => n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ') + " so'm";
+
+// ===== TEMA =====
+function initTheme() {
+  const s = localStorage.getItem('theme');
+  if (s === 'dark' || (!s && window.matchMedia('(prefers-color-scheme:dark)').matches)) {
+    document.documentElement.classList.replace('light', 'dark');
+  }
+}
+function toggleTheme() {
+  const d = document.documentElement.classList.contains('dark');
+  document.documentElement.classList.replace(d ? 'dark' : 'light', d ? 'light' : 'dark');
+  localStorage.setItem('theme', d ? 'light' : 'dark');
+}
+initTheme();
+
+// ===== NAV SKROLL =====
+window.addEventListener('scroll', () => {
+  document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 80);
+}, {passive: true});
+
+// ===== MOBIL MENU =====
+function toggleMobMenu() {
+  const m = document.getElementById('mobMenu');
+  const ico = document.getElementById('mobMenuIcon');
+  const open = m.classList.toggle('hidden');
+  ico.setAttribute('data-icon', open ? 'mdi:menu' : 'mdi:close');
+}
+function closeMobMenu() {
+  document.getElementById('mobMenu').classList.add('hidden');
+  document.getElementById('mobMenuIcon').setAttribute('data-icon', 'mdi:menu');
+}
+
+// ===== TOAST =====
+function toast(msg, type) {
+  const box = document.getElementById('toastBox');
+  const t = document.createElement('div');
+  const isWarn = type === 'w';
+  t.className = 'toast-in pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg text-sm font-medium ' +
+    (isWarn
+      ? 'bg-amber-500 text-white'
+      : 'bg-slate-900 dark:bg-white text-white dark:text-slate-900');
+  t.innerHTML = '<span class="iconify text-base flex-shrink-0" data-icon="' +
+    (isWarn ? 'mdi:alert-circle-outline' : 'mdi:check-circle-outline') +
+    '"></span><span>' + msg + '</span>';
+  box.appendChild(t);
+  setTimeout(() => {
+    t.classList.remove('toast-in');
+    t.classList.add('toast-out');
+    t.addEventListener('animationend', () => t.remove());
+  }, 2500);
+}
+
+// ===== MAHSULOTLAR =====
+function renderProds(f) {
+  if (f !== undefined) curCat = f;
+  const g = document.getElementById('prodGrid');
+  const list = curCat === 'all' ? prods : prods.filter(p => p.cat === curCat);
+  g.innerHTML = '';
+  list.forEach(p => {
+    const cc = (commentsDB[p.id] || []).length;
+    const d = document.createElement('div');
+    d.className = 'prod-card bg-white dark:bg-[#1E293B] rounded-xl sm:rounded-2xl border border-slate-200 dark:border-slate-600 overflow-hidden cursor-pointer dt';
+    d.style.display = 'flex';
+    d.style.flexDirection = 'column';
+    d.onclick = () => openQV(p.id);
+    d.innerHTML =
+      '<div class="prod-img-wrap relative" style="aspect-ratio:3/4">' +
+        '<img src="' + p.img + '" alt="' + p.name + '" class="w-full h-full object-cover" loading="lazy">' +
+        '<div class="absolute top-2 left-2 sm:top-3 sm:left-3">' +
+          '<span class="text-[9px] sm:text-[10px] uppercase tracking-wider font-medium bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm text-slate-600 dark:text-slate-300 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full">' + catLabel[p.cat] + '</span>' +
+        '</div>' +
+        (cc > 0 ? '<div class="absolute top-2 right-2 sm:top-3 sm:right-3 bg-black/40 backdrop-blur-sm text-white text-[9px] sm:text-[10px] px-2 py-0.5 rounded-full flex items-center gap-1"><span class="iconify text-[10px]" data-icon="mdi:comment-outline"></span>' + cc + '</div>' : '') +
+      '</div>' +
+      '<div class="p-4 flex flex-col gap-1.5 flex-1">' +
+        '<h3 class="text-sm sm:text-base font-semibold text-slate-900 dark:text-white leading-tight">' + p.name + '</h3>' +
+        '<p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-light line-clamp-2 dt" title="' + p.desc + '">' + p.desc + '</p>' +
+        '<div class="flex items-center gap-1 mt-1">' +
+           '<span class="iconify text-slate-400 text-xs" data-icon="mdi:ruler"></span>' +
+           '<p class="text-[11px] sm:text-xs text-slate-400 dark:text-slate-500">' + p.sizes.length + " xil o'lchamda</p>" +
+        '</div>' +
+        '<div class="flex items-center justify-between mt-auto pt-2">' +
+          '<p class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">' + fmtP(p.price) + '</p>' +
+          '<button type="button" class="product-quick-view-btn w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-slate-100 dark:bg-slate-700 active:bg-slate-200 dark:active:bg-slate-600 flex items-center justify-center flex-shrink-0" title="Tezkor ko\'rish">' +
+            '<span class="iconify text-slate-600 dark:text-slate-300 text-sm sm:text-base" data-icon="mdi:plus"></span>' +
+          '</button>' +
+        '</div>' +
+      '</div>';
+    g.appendChild(d);
+    const quickBtn = d.querySelector('.product-quick-view-btn');
+    if (quickBtn) {
+      quickBtn.addEventListener('click', e => {
+        e.stopPropagation();
+        openQV(p.id);
+      });
+    }
+  });
+}
+
+function filterCat(c, btn) {
+  document.querySelectorAll('.cat-tab').forEach(t => {
+    t.classList.remove('active');
+    t.classList.add('text-slate-400');
+  });
+  btn.classList.add('active');
+  btn.classList.remove('text-slate-400');
+  renderProds(c);
+}
+
+function getCurrentCat() {
+  const a = document.querySelector('.cat-tab.active');
+  if (!a) return 'all';
+  const txt = a.textContent.trim();
+  if (txt === 'Hammasi') return 'all';
+  for (const k in catLabel) {
+    if (catLabel[k] === txt) return k;
+  }
+  return 'all';
+}
+
+// ===== QUICK VIEW =====
+function openQV(id) {
+  qvP = prods.find(p => p.id === id);
+  if (!qvP) return;
+  qvS = null;
+  qvQ = 1;
+  starRating = 0;
+
+  document.getElementById('qvImg').src = qvP.img;
+  document.getElementById('qvCat').textContent = catLabel[qvP.cat];
+  document.getElementById('qvName').textContent = qvP.name;
+  document.getElementById('qvPrice').textContent = fmtP(qvP.price);
+  document.getElementById('qvDesc').textContent = qvP.desc;
+  document.getElementById('qvQty').textContent = '1';
+
+  const sEl = document.getElementById('qvSizes');
+  sEl.innerHTML = '';
+  qvP.sizes.forEach(s => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'size-btn text-xs sm:text-sm px-3 sm:px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-600 text-slate-600 dark:text-slate-300 dt';
+    b.textContent = s;
+    b.onclick = function(e) {
+      e.stopPropagation();
+      sEl.querySelectorAll('.size-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      qvS = s;
+    };
+    sEl.appendChild(b);
+  });
+
+  renderStars();
+  renderComments();
+  document.getElementById('qvModal').classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeQV() {
+  document.getElementById('qvModal').classList.add('hidden');
+  document.body.style.overflow = '';
+}
+
+function qvQtyCh(d) {
+  qvQ = Math.max(1, qvQ + d);
+  document.getElementById('qvQty').textContent = qvQ;
+}
+
+function addFromQV() {
+  if (!qvS) { toast("O'lchamni tanlang", 'w'); return; }
+  const ex = cart.find(c => c.id === qvP.id && c.size === qvS);
+  if (ex) {
+    ex.qty += qvQ;
+  } else {
+    cart.push({id: qvP.id, name: qvP.name, price: qvP.price, img: qvP.img, size: qvS, qty: qvQ});
+  }
+  updCart();
+  closeQV();
+  toast(qvP.name + ' (' + qvS + ') savatga qo\'shildi');
+}
+
+// ===== YULDUZCHA BAHOLASH =====
+function renderStars() {
+  const c = document.getElementById('starContainer');
+  c.innerHTML = '';
+  for (let i = 1; i <= 5; i++) {
+    const s = document.createElement('span');
+    s.className = 'star-btn text-2xl sm:text-3xl ' + (i <= starRating ? 'text-amber-400' : 'text-slate-200 dark:text-slate-600');
+    s.innerHTML = '<span class="iconify" data-icon="mdi:star' + (i <= starRating ? '' : '-outline') + '"></span>';
+    s.onclick = (function(val) {
+      return function() {
+        starRating = val;
+        renderStars();
+        document.getElementById('starText').textContent = val + '/5';
+      };
+    })(i);
+    c.appendChild(s);
+  }
+}
+
+// ===== IZOHLAR =====
+function renderComments() {
+  const list = commentsDB[qvP.id] || [];
+  document.getElementById('qvCommCount').textContent = '(' + list.length + ')';
+  const el = document.getElementById('commList');
+  if (!list.length) {
+    el.innerHTML = '<p class="text-sm text-slate-400 dark:text-slate-500 font-light text-center py-6 dt">Hali izoh yo\'q.</p>';
+    return;
+  }
+  el.innerHTML = '';
+  list.forEach(c => {
+    const d = document.createElement('div');
+    d.className = 'flex gap-3 sm:gap-4';
+    let stars = '';
+    for (let i = 1; i <= 5; i++) {
+      stars += '<span class="iconify text-sm ' + (i <= c.rating ? 'text-amber-400' : 'text-slate-200 dark:text-slate-600') + '" data-icon="mdi:star' + (i <= c.rating ? '' : '-outline') + '"></span>';
+    }
+    d.innerHTML =
+      '<div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-slate-100 dark:bg-slate-700 flex items-center justify-center flex-shrink-0 dt"><span class="text-sm font-medium text-slate-500 dark:text-slate-400 dt">' + c.name.charAt(0).toUpperCase() + '</span></div>' +
+      '<div class="flex-1 min-w-0">' +
+        '<div class="flex items-center flex-wrap gap-x-2 gap-y-0.5 mb-0.5"><span class="text-sm font-medium text-slate-900 dark:text-white dt">' + c.name + '</span><span class="text-[10px] text-slate-400 dark:text-slate-500 dt">' + c.date + '</span></div>' +
+        '<div class="flex gap-px mb-1.5">' + stars + '</div>' +
+        '<p class="text-sm text-slate-600 dark:text-slate-300 font-light leading-relaxed dt">' + c.text + '</p>' +
+      '</div>';
+    el.appendChild(d);
+  });
+}
+
+function addComment() {
+  const name = document.getElementById('commName').value.trim();
+  const text = document.getElementById('commText').value.trim();
+  if (!name) { toast('Ismingizni kiriting', 'w'); return; }
+  if (!text) { toast('Izoh yozing', 'w'); return; }
+  if (!starRating) { toast('Baholang', 'w'); return; }
+  if (!commentsDB[qvP.id]) commentsDB[qvP.id] = [];
+  commentsDB[qvP.id].unshift({name: name, rating: starRating, text: text, date: 'Hozirgina'});
+  document.getElementById('commName').value = '';
+  document.getElementById('commText').value = '';
+  starRating = 0;
+  renderStars();
+  document.getElementById('starText').textContent = '0/5';
+  renderComments();
+  renderProds();
+  toast('Izoh qo\'shildi!');
+}
+
+// ===== SAVAT =====
+function updCart() {
+  const t = cart.reduce((s, c) => s + c.qty, 0);
+  const tp = cart.reduce((s, c) => s + c.price * c.qty, 0);
+
+  const b = document.getElementById('cartBadge');
+  if (t > 0) {
+    b.classList.remove('hidden');
+    b.classList.add('flex');
+    b.textContent = t;
+    b.classList.add('badge-pop');
+    setTimeout(() => b.classList.remove('badge-pop'), 300);
+  } else {
+    b.classList.add('hidden');
+    b.classList.remove('flex');
+  }
+
+  document.getElementById('cartCnt').textContent = '(' + t + ')';
+  document.getElementById('cartTotal').textContent = fmtP(tp);
+
+  const el = document.getElementById('cartItems');
+  const ft = document.getElementById('cartFoot');
+
+  if (!cart.length) {
+    el.innerHTML = '<div class="flex flex-col items-center justify-center h-full text-center"><span class="iconify text-4xl sm:text-5xl text-slate-200 dark:text-slate-700 mb-2" data-icon="mdi:shopping-outline"></span><p class="text-xs sm:text-sm text-slate-400 dark:text-slate-500 font-light dt">Savat bo\'sh</p></div>';
+    ft.classList.add('hidden');
+    return;
+  }
+
+  ft.classList.remove('hidden');
+  el.innerHTML = '';
+
+  cart.forEach((c, i) => {
+    const d = document.createElement('div');
+    d.className = 'flex gap-3 sm:gap-4 py-3 sm:py-4 border-b border-slate-50 dark:border-slate-800 last:border-0 dt';
+    d.innerHTML =
+      '<div class="w-14 h-[4.5rem] sm:w-16 sm:h-20 rounded-lg overflow-hidden bg-slate-100 dark:bg-slate-800 flex-shrink-0"><img src="' + c.img + '" alt="" class="w-full h-full object-cover"></div>' +
+      '<div class="flex-1 min-w-0 flex flex-col justify-between">' +
+        '<div>' +
+          '<h4 class="text-sm font-medium text-slate-900 dark:text-white truncate dt">' + c.name + '</h4>' +
+          '<p class="text-[11px] sm:text-xs text-slate-400 dark:text-slate-500 mt-0.5 dt">O\'lcham: ' + c.size + '</p>' +
+        '</div>' +
+        '<div class="flex items-center justify-between mt-2">' +
+          '<div class="flex items-center gap-2">' +
+            '<button onclick="cartQtyCh(' + i + ',-1)" class="w-7 h-7 rounded-lg border border-slate-200 dark:border-slate-600 flex items-center justify-center active:bg-slate-50 dark:active:bg-slate-700 dt"><span class="iconify text-xs text-slate-500 dark:text-slate-400" data-icon="mdi:minus"></span></button>' +
+            '<span class="text-xs font-medium text-slate-900 dark:text-white w-4 text-center dt">' + c.qty + '</span>' +
+            '<button onclick="cartQtyCh(' + i + ',1)" class="w-7 h-7 rounded-lg border border-slate-200 dark:border-slate-600 flex items-center justify-center active:bg-slate-50 dark:active:bg-slate-700 dt"><span class="iconify text-xs text-slate-500 dark:text-slate-400" data-icon="mdi:plus"></span></button>' +
+          '</div>' +
+          '<div class="flex items-center gap-3">' +
+            '<span class="text-sm font-semibold text-slate-900 dark:text-white dt">' + fmtP(c.price * c.qty) + '</span>' +
+            '<button onclick="removeCartItem(' + i + ')" class="w-7 h-7 rounded-lg flex items-center justify-center text-slate-400 hover:text-red-500 transition-colors"><span class="iconify text-base" data-icon="mdi:delete-outline"></span></button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    el.appendChild(d);
+  });
+}
+
+function cartQtyCh(i, d) {
+  cart[i].qty = Math.max(1, cart[i].qty + d);
+  updCart();
+}
+
+function removeCartItem(i) {
+  const name = cart[i].name;
+  cart.splice(i, 1);
+  updCart();
+  toast(name + ' savatdan olib tashlandi');
+}
+
+function openCart() {
+  document.getElementById('cartSidebar').classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeCart() {
+  document.getElementById('cartSidebar').classList.add('hidden');
+  document.body.style.overflow = '';
+}
+
+function checkout() {
+  if (!cart.length) return;
+  const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
+  cart = [];
+  updCart();
+  closeCart();
+  toast('Buyurtma qabul qilindi! Jami: ' + fmtP(total));
+}
+
+// ===== AUTH =====
+function openAuth(tab) {
+  authTab(tab);
+  document.getElementById('authModal').classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeAuth() {
+  document.getElementById('authModal').classList.add('hidden');
+  document.body.style.overflow = '';
+}
+
+function authTab(tab) {
+  const lt = document.getElementById('loginTab');
+  const rt = document.getElementById('regTab');
+  const lf = document.getElementById('loginForm');
+  const rf = document.getElementById('regForm');
+
+  if (tab === 'login') {
+    lt.className = 'flex-1 py-3.5 sm:py-4 text-sm font-medium text-slate-900 dark:text-white border-b-2 border-slate-900 dark:border-white transition-all dt';
+    rt.className = 'flex-1 py-3.5 sm:py-4 text-sm font-medium text-slate-400 border-b-2 border-transparent transition-all dt';
+    lf.classList.remove('hidden');
+    rf.classList.add('hidden');
+  } else {
+    rt.className = 'flex-1 py-3.5 sm:py-4 text-sm font-medium text-slate-900 dark:text-white border-b-2 border-slate-900 dark:border-white transition-all dt';
+    lt.className = 'flex-1 py-3.5 sm:py-4 text-sm font-medium text-slate-400 border-b-2 border-transparent transition-all dt';
+    rf.classList.remove('hidden');
+    lf.classList.add('hidden');
+  }
+}
+
+function doLogin(e) {
+  e.preventDefault();
+  if (!e.target.checkValidity()) {
+    const err = e.target.querySelectorAll(':invalid');
+    if (err.length > 0) err[0].focus();
+    toast('Iltimos, barcha maydonlarni to\'ldiring', 'w');
+    return;
+  }
+  curUser = {name: 'Foydalanuvchi'};
+  document.getElementById('authBtnText').textContent = curUser.name;
+  closeAuth();
+  toast('Muvaffaqiyatli kirdingiz!');
+}
+
+function doReg(e) {
+  e.preventDefault();
+  if (!e.target.checkValidity()) {
+    const err = e.target.querySelectorAll(':invalid');
+    if (err.length > 0) err[0].focus();
+    toast('Iltimos, barcha maydonlarni to\'ldiring', 'w');
+    return;
+  }
+  const p1 = document.getElementById('rPass').value;
+  const p2 = document.getElementById('rPass2').value;
+  if (p1 !== p2) {
+    toast('Parollar mos kelmayapti', 'w');
+    return;
+  }
+  curUser = {name: 'Foydalanuvchi'};
+  document.getElementById('authBtnText').textContent = curUser.name;
+  closeAuth();
+  toast("Ro'yxatdan o'tdingiz!");
+}
+
+function togPass(id, btn) {
+  const inp = document.getElementById(id);
+  const ico = btn.querySelector('.iconify');
+  if (inp.type === 'password') {
+    inp.type = 'text';
+    ico.setAttribute('data-icon', 'mdi:eye-outline');
+  } else {
+    inp.type = 'password';
+    ico.setAttribute('data-icon', 'mdi:eye-off-outline');
+  }
+}
+
+// ===== MAXSUS ZAKAZ FORMA =====
+document.getElementById('customForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  if (!this.checkValidity()) {
+    const errorInputs = this.querySelectorAll(':invalid');
+    if (errorInputs.length > 0) {
+      errorInputs[0].focus();
+    }
+    toast('Iltimos, barcha maydonlarni to\'ldiring', 'w');
+    return;
+  }
+  toast('Zakaz yuborildi! Tez orada bog\'lanamiz.');
+  this.reset();
+  
+  // Custom select reset
+  this.querySelectorAll('.sel-text').forEach(s => {
+    s.textContent = 'Tanlang...';
+    s.classList.add('font-light', 'text-slate-500', 'dark:text-slate-400');
+    s.classList.remove('font-medium', 'text-slate-900', 'dark:text-white');
+    const tr = s.closest('.custom-select-wrapper').querySelector('.valid-sel');
+    if (tr) tr.classList.remove('valid-sel');
+  });
+});
+
+// ===== FADE-UP ANIMATSIYA =====
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(en => {
+    if (en.isIntersecting) {
+      en.target.classList.add('visible');
+      obs.unobserve(en.target);
+    }
+  });
+}, {threshold: 0.15, rootMargin: '0px 0px -40px 0px'});
+
+function observeFadeUps() {
+  document.querySelectorAll('.fade-up:not(.visible)').forEach(el => obs.observe(el));
+}
+
+// ===== ESC BILAN YOPISH =====
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    if (!document.getElementById('qvModal').classList.contains('hidden')) closeQV();
+    else if (!document.getElementById('authModal').classList.contains('hidden')) closeAuth();
+    else if (!document.getElementById('cartSidebar').classList.contains('hidden')) closeCart();
+    closeAllSelects();
+  }
+});
+
+// ===== MAXSUS SELECT UCHUN =====
+function initCustomSelects() {
+  document.querySelectorAll('select').forEach(select => {
+    select.style.display = 'none';
+    
+    const wrap = document.createElement('div');
+    wrap.className = 'relative custom-select-wrapper';
+    
+    const cl = select.className.replace('dt', '').trim();
+    
+    const tr = document.createElement('div');
+    tr.className = `flex items-center justify-between cursor-pointer select-none transition-all dt ${cl}`;
+    
+    let selText = select.options[select.selectedIndex]?.text || 'Tanlang...';
+    
+    tr.innerHTML = `<span class="truncate sel-text font-light text-slate-500 dark:text-slate-400">${selText}</span><span class="iconify text-slate-400 text-lg transition-transform duration-300 flex-shrink-0" data-icon="mdi:chevron-down"></span>`;
+    
+    const dr = document.createElement('div');
+    dr.className = 'absolute z-[100] left-0 right-0 top-full mt-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl overflow-hidden opacity-0 invisible transition-all transform origin-top scale-95 dt';
+    
+    const list = document.createElement('div');
+    list.className = 'max-h-60 overflow-y-auto w-full py-2 custom-scrollbar';
+    
+    Array.from(select.options).forEach((opt, idx) => {
+      const it = document.createElement('div');
+      it.className = 'px-4 py-3 text-sm cursor-pointer transition-colors dt ';
+      if (opt.disabled) {
+        it.className += 'text-slate-400 dark:text-slate-500 hover:bg-transparent dark:hover:bg-transparent cursor-default font-light';
+      } else {
+        it.className += 'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 active:bg-slate-100 dark:active:bg-slate-600 font-medium';
+      }
+      it.textContent = opt.text;
+      
+      if (!opt.disabled) {
+        it.onclick = (e) => {
+          e.stopPropagation();
+          select.selectedIndex = idx;
+          const textSpan = tr.querySelector('.sel-text');
+          textSpan.textContent = opt.text;
+          textSpan.classList.remove('font-light', 'text-slate-500', 'dark:text-slate-400');
+          textSpan.classList.add('font-medium', 'text-slate-900', 'dark:text-white');
+          tr.classList.add('valid-sel');
+          closeAllSelects();
+          select.dispatchEvent(new Event('change'));
+        };
+      }
+      list.appendChild(it);
+    });
+    
+    dr.appendChild(list);
+    wrap.appendChild(tr);
+    wrap.appendChild(dr);
+    
+    select.parentNode.insertBefore(wrap, select.nextSibling);
+    
+    tr.onclick = (e) => {
+      e.stopPropagation();
+      const isOpen = !dr.classList.contains('invisible');
+      closeAllSelects();
+      if (!isOpen) {
+        dr.classList.remove('invisible', 'opacity-0', 'scale-95');
+        dr.classList.add('opacity-100', 'scale-100');
+        tr.querySelector('.iconify').style.transform = 'rotate(180deg)';
+        tr.style.borderColor = '#10B981';
+        tr.style.boxShadow = '0 0 0 4px rgba(16,185,129,0.15)';
+      }
+    };
+  });
+  
+  document.addEventListener('click', closeAllSelects);
+}
+
+function closeAllSelects() {
+  document.querySelectorAll('.custom-select-wrapper').forEach(w => {
+    const dr = w.children[1];
+    const tr = w.children[0];
+    dr.classList.add('invisible', 'opacity-0', 'scale-95');
+    dr.classList.remove('opacity-100', 'scale-100');
+    tr.querySelector('.iconify').style.transform = 'rotate(0deg)';
+    
+    tr.style.borderColor = '';
+    tr.style.boxShadow = '';
+  });
+}
+
+// ===== ISHGA TUSHIRISH =====
+renderProds('all');
+initCustomSelects();
+observeFadeUps();
+</script>
+</body>
+</html>
